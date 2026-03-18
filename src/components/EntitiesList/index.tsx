@@ -2,7 +2,7 @@ import React from 'react';
 import { Text, View, TouchableOpacity, TouchableHighlight } from 'react-native';
 import { SwipeListView } from 'react-native-swipe-list-view';
 import { Entity } from '../../types/entity';
-import { styles } from './styles';
+import { styles, componentColors } from './styles';
 
 const ENTITIES: Entity[] = [
   { id: '1', name: 'Entity One', score: 100 },
@@ -23,11 +23,13 @@ const EntitiesList = () => {
   const renderItem = ({ item }: { item: Entity }) => (
     <TouchableHighlight
       style={styles.listItem}
-      underlayColor="#EEE"
+      underlayColor={componentColors.underlayColor}
       onPress={() => console.log('pressed', item)}>
       <View style={styles.listItemInfo}>
         <Text style={styles.listItemName}>{item.name}</Text>
-        <Text style={styles.listItemScore}>{item.score}</Text>
+        <View style={styles.scoreBadge}>
+          <Text style={styles.scoreBadgeText}>{item.score}</Text>
+        </View>
       </View>
     </TouchableHighlight>
   );
@@ -47,6 +49,7 @@ const EntitiesList = () => {
     <SwipeListView
       data={ENTITIES}
       keyExtractor={item => item.id}
+      contentContainerStyle={styles.container}
       renderItem={renderItem}
       renderHiddenItem={renderHiddenItem}
       rightOpenValue={-150}

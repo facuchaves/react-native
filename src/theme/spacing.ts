@@ -1,0 +1,13 @@
+export const spacing = {
+  xs: 4,
+  sm: 8,
+  md: 10,
+  lg: 16,
+  xl: 24,
+};
+
+export const radius = {
+  sm: 5,
+  md: 10,
+  round: 30,
+};

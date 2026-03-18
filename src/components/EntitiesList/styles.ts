@@ -1,35 +1,66 @@
 import { StyleSheet } from 'react-native';
+import { colors, spacing, radius, typography } from '../../theme';
+
+export const componentColors = {
+  underlayColor: colors.underlay,
+};
 
 export const styles = StyleSheet.create({
-  listItem: {
-    margin: 10,
-    padding: 10,
-    backgroundColor: '#FFF',
+  container: {
     flex: 1,
+    backgroundColor: '#F0F2F5',
+    paddingVertical: spacing.sm,
+  },
+  listItem: {
+    marginHorizontal: spacing.lg,
+    marginVertical: spacing.sm,
+    padding: spacing.md,
+    backgroundColor: colors.white,
     flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: 5,
+    borderRadius: radius.md,
+    // Sombra iOS
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    // Sombra Android
+    elevation: 3,
   },
   listItemName: {
-    fontWeight: 'bold',
-    fontSize: 16,
+    fontWeight: typography.weightBold,
+    fontSize: typography.sizeLg,
+    color: '#1A1A2E',
   },
   listItemScore: {
-    color: '#666',
-    fontSize: 14,
+    color: colors.text.secondary,
+    fontSize: typography.sizeMd,
+    marginTop: 2,
   },
   listItemInfo: {
     flex: 1,
-    marginLeft: 10,
+    marginLeft: spacing.md,
+  },
+  scoreBadge: {
+    backgroundColor: '#F0F2F5',
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xs,
+    borderRadius: radius.sm,
+  },
+  scoreBadgeText: {
+    fontSize: typography.sizeSm,
+    fontWeight: typography.weightBold,
+    color: colors.primary,
   },
   rowBack: {
     alignItems: 'center',
-    backgroundColor: '#DDD',
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    borderRadius: 5,
-    margin: 10,
+    marginHorizontal: spacing.lg,
+    marginVertical: spacing.sm,
+    borderRadius: radius.md,
+    overflow: 'hidden',
   },
   btnEdit: {
     backgroundColor: '#4A90E2',
@@ -44,11 +75,10 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     width: 75,
     height: '100%',
-    borderTopRightRadius: 5,
-    borderBottomRightRadius: 5,
   },
   btnText: {
     color: '#FFF',
-    fontWeight: 'bold',
+    fontWeight: typography.weightBold,
+    fontSize: typography.sizeSm,
   },
 });
