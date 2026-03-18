@@ -2314,20 +2314,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-native/new-app-screen@npm:0.84.1":
-  version: 0.84.1
-  resolution: "@react-native/new-app-screen@npm:0.84.1"
-  peerDependencies:
-    "@types/react": ^19.1.0
-    react: "*"
-    react-native: "*"
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10/4e4efe0d1645e176c480ce9f8fa6e6714509b27bf9b54191f9b4f82d091d61b61ddaf8a2a99411ee7219831d996019c437f8fd18232273d51ea36a36318c0c3f
-  languageName: node
-  linkType: hard
-
 "@react-native/normalize-colors@npm:0.84.1":
   version: 0.84.1
   resolution: "@react-native/normalize-colors@npm:0.84.1"
@@ -2704,7 +2690,6 @@ __metadata:
     "@react-native/babel-preset": "npm:0.84.1"
     "@react-native/eslint-config": "npm:0.84.1"
     "@react-native/metro-config": "npm:0.84.1"
-    "@react-native/new-app-screen": "npm:0.84.1"
     "@react-native/typescript-config": "npm:0.84.1"
     "@types/jest": "npm:^29.5.13"
     "@types/react": "npm:^19.2.0"
@@ -2717,6 +2702,7 @@ __metadata:
     react-i18next: "npm:16.5.8"
     react-native: "npm:0.84.1"
     react-native-safe-area-context: "npm:5.7.0"
+    react-native-swipe-list-view: "npm:3.2.9"
     react-test-renderer: "npm:19.2.3"
     typescript: "npm:^5.8.3"
   languageName: unknown
@@ -7467,6 +7453,17 @@ __metadata:
     react: "*"
     react-native: "*"
   checksum: 10/9f5d3469c18c90c527c4068560ce4dcc7689e9fc8ddc68b8a5e76c94a6eafdba975ced89a48e08fecfd1303331e8c2498722bc249fcd87b1c5ea64ef3abd1d00
+  languageName: node
+  linkType: hard
+
+"react-native-swipe-list-view@npm:3.2.9":
+  version: 3.2.9
+  resolution: "react-native-swipe-list-view@npm:3.2.9"
+  peerDependencies:
+    prop-types: ">=15.5.0"
+    react: ">=0.14.8"
+    react-native: ">=0.23.1"
+  checksum: 10/d35dc570dab82b2dfa2e3fd41361001545635b3d8ac417623fe38924491b5dc1ef6ec33c3956006c2ae8522bd8a3ca67fc8c6addf826819074e0f0026a1081f1
   languageName: node
   linkType: hard
 
