@@ -5,27 +5,30 @@
  * @format
  */
 
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import { StatusBar, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import EntitiesList from './src/components/EntitiesList';
+import { ThemeProvider, useTheme } from './src/theme';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  const { isDark } = useTheme();
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+      <SafeAreaProvider>
+        <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
+        <AppContent />
+      </SafeAreaProvider>
   );
 }
 
 function AppContent() {
 
   return (
-    <View style={styles.container}>
-      <EntitiesList/>
-    </View>
+    <ThemeProvider>
+      <View style={styles.container}>
+        <EntitiesList/>
+      </View>
+    </ThemeProvider>
   );
 }
 

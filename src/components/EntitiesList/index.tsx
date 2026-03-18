@@ -1,8 +1,9 @@
-import React from 'react';
-import { Text, View, TouchableOpacity, TouchableHighlight } from 'react-native';
+import React, { useMemo } from 'react';
+import { Text, View, TouchableOpacity, TouchableHighlight, Button } from 'react-native';
 import { SwipeListView } from 'react-native-swipe-list-view';
+import { useTheme } from '../../theme';
+import { makeStyles } from './styles';
 import { Entity } from '../../types/entity';
-import { styles, componentColors } from './styles';
 
 const ENTITIES: Entity[] = [
   { id: '1', name: 'Entity One', score: 100 },
@@ -11,19 +12,16 @@ const ENTITIES: Entity[] = [
 ];
 
 const EntitiesList = () => {
+  const { colors } = useTheme();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
 
-  const handleEdit = (entity: Entity) => {
-    console.log('edit', entity);
-  };
-
-  const handleDelete = (id: string) => {
-    console.log('delete', id);
-  };
+  const handleEdit = (entity: Entity) => console.log('edit', entity);
+  const handleDelete = (id: string) => console.log('delete', id);
 
   const renderItem = ({ item }: { item: Entity }) => (
     <TouchableHighlight
       style={styles.listItem}
-      underlayColor={componentColors.underlayColor}
+      underlayColor={colors.underlay}
       onPress={() => console.log('pressed', item)}>
       <View style={styles.listItemInfo}>
         <Text style={styles.listItemName}>{item.name}</Text>
@@ -45,15 +43,22 @@ const EntitiesList = () => {
     </View>
   );
 
+    const { toggleTheme, isDark } = useTheme();
+
+
   return (
+    <>
     <SwipeListView
       data={ENTITIES}
       keyExtractor={item => item.id}
-      contentContainerStyle={styles.container}
       renderItem={renderItem}
       renderHiddenItem={renderHiddenItem}
       rightOpenValue={-150}
-    />
+      contentContainerStyle={styles.container}
+      />
+
+<Button title={isDark ? 'Light' : 'Dark'} onPress={toggleTheme} />
+      </>
   );
 };
 
