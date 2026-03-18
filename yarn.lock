@@ -2710,13 +2710,13 @@ __metadata:
     "@types/react": "npm:^19.2.0"
     "@types/react-test-renderer": "npm:^19.1.0"
     eslint: "npm:^8.19.0"
-    i18next: "npm:^25.8.18"
+    i18next: "npm:25.8.18"
     jest: "npm:^29.6.3"
     prettier: "npm:2.8.8"
     react: "npm:19.2.3"
-    react-i18next: "npm:^16.5.8"
+    react-i18next: "npm:16.5.8"
     react-native: "npm:0.84.1"
-    react-native-safe-area-context: "npm:^5.5.2"
+    react-native-safe-area-context: "npm:5.7.0"
     react-test-renderer: "npm:19.2.3"
     typescript: "npm:^5.8.3"
   languageName: unknown
@@ -5065,7 +5065,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"i18next@npm:^25.8.18":
+"i18next@npm:25.8.18":
   version: 25.8.18
   resolution: "i18next@npm:25.8.18"
   dependencies:
@@ -7417,7 +7417,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-i18next@npm:^16.5.8":
+"react-i18next@npm:16.5.8":
   version: 16.5.8
   resolution: "react-i18next@npm:16.5.8"
   dependencies:
@@ -7460,7 +7460,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-safe-area-context@npm:^5.5.2":
+"react-native-safe-area-context@npm:5.7.0":
   version: 5.7.0
   resolution: "react-native-safe-area-context@npm:5.7.0"
   peerDependencies:
