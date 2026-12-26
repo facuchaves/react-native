@@ -1,4 +1,71 @@
 {
   "welcome": "Bienvenido",
-  "hello": "Hola {{name}}"
+  "hello": "Hola {{name}}",
+  "entity": {
+    "name": "Nombre",
+    "score": "Puntaje",
+    "description": "Descripción",
+    "active": "Activa",
+    "status": "Estado",
+    "dueDate": "Vencimiento",
+    "contact": {
+      "email": "Email",
+      "phone": "Teléfono"
+    },
+    "delete": {
+      "title": "Eliminar entidad",
+      "text": "¿Seguro que querés eliminar esta entidad?",
+      "close": "Cancelar",
+      "agree": "Sí"
+    },
+    "edit": {
+      "title": "Editar entidad",
+      "action": "Editar"
+    },
+    "patch": {
+      "title": "Edición parcial",
+      "action": "Parcial",
+      "empty": "No hay campos modificados"
+    },
+    "list": {
+      "title": "Entidades",
+      "search": "Buscar",
+      "any": "Cualquiera",
+      "yes": "Sí",
+      "no": "No",
+      "sort": "Ordenar",
+      "order": "Orden",
+      "empty": "No hay entidades",
+      "prev": "Anterior",
+      "next": "Siguiente",
+      "page": "Página {{page}} de {{lastPage}} ({{total}})",
+      "add": "Nueva",
+      "loadError": "No se pudo cargar el listado"
+    },
+    "image": {
+      "title": "Imagen",
+      "empty": "Sin imagen",
+      "upload": "Galería",
+      "camera": "Cámara",
+      "delete": "Borrar imagen"
+    },
+    "add": {
+      "title": "Nueva entidad",
+      "save": "Guardar",
+      "cancel": "Cancelar"
+    },
+    "detail": {
+      "title": "Detalle"
+    },
+    "form": {
+      "validations": {
+        "required": "Este campo es obligatorio",
+        "errors": "Hay errores para resolver"
+      }
+    }
+  },
+  "profile": {
+    "title": "Perfil",
+    "theme": "Cambiar tema"
+  }
 }

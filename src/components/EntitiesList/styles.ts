@@ -3,10 +3,63 @@ import { ThemeColors, spacing, radius, typography } from '../../theme';
 
 export const makeStyles = (colors: ThemeColors) =>
   StyleSheet.create({
-    container: {
+    screen: {
       flex: 1,
       backgroundColor: colors.background,
+    },
+    container: {
       paddingVertical: spacing.sm,
+      paddingBottom: spacing.xl,
+    },
+    toolbar: {
+      paddingHorizontal: spacing.lg,
+      paddingTop: spacing.md,
+      gap: spacing.sm,
+    },
+    searchRow: {
+      flexDirection: 'row',
+      gap: spacing.sm,
+      alignItems: 'center',
+    },
+    searchInput: {
+      flex: 1,
+      backgroundColor: colors.card,
+      color: colors.text.primary,
+      borderRadius: radius.md,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm,
+    },
+    chips: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: spacing.sm,
+    },
+    chip: {
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.xs,
+      borderRadius: radius.round,
+      backgroundColor: colors.subtle,
+    },
+    chipActive: {
+      backgroundColor: colors.primary,
+    },
+    chipText: {
+      color: colors.text.primary,
+      fontSize: typography.sizeSm,
+    },
+    chipTextActive: {
+      color: colors.text.white,
+      fontWeight: typography.weightBold,
+    },
+    addButton: {
+      backgroundColor: colors.primary,
+      borderRadius: radius.md,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm,
+    },
+    addButtonText: {
+      color: colors.text.white,
+      fontWeight: typography.weightBold,
     },
     listItem: {
       marginHorizontal: spacing.lg,
@@ -22,12 +75,18 @@ export const makeStyles = (colors: ThemeColors) =>
       shadowRadius: 6,
       elevation: 3,
     },
+    thumbnail: {
+      width: 48,
+      height: 48,
+      borderRadius: radius.sm,
+      backgroundColor: colors.subtle,
+    },
     listItemName: {
       fontWeight: typography.weightBold,
       fontSize: typography.sizeLg,
       color: colors.text.primary,
     },
-    listItemScore: {
+    listItemMeta: {
       color: colors.text.secondary,
       fontSize: typography.sizeMd,
       marginTop: 2,
@@ -64,6 +123,13 @@ export const makeStyles = (colors: ThemeColors) =>
       width: 75,
       height: '100%',
     },
+    btnPatch: {
+      backgroundColor: colors.subtle,
+      justifyContent: 'center',
+      alignItems: 'center',
+      width: 75,
+      height: '100%',
+    },
     btnDelete: {
       backgroundColor: colors.danger,
       justifyContent: 'center',
@@ -75,5 +141,28 @@ export const makeStyles = (colors: ThemeColors) =>
       color: colors.text.white,
       fontWeight: typography.weightBold,
       fontSize: typography.sizeSm,
+    },
+    btnPatchText: {
+      color: colors.text.primary,
+      fontWeight: typography.weightBold,
+      fontSize: typography.sizeSm,
+    },
+    empty: {
+      textAlign: 'center',
+      color: colors.text.secondary,
+      marginTop: spacing.xl,
+    },
+    pagination: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      paddingHorizontal: spacing.lg,
+      paddingVertical: spacing.md,
+    },
+    paginationText: {
+      color: colors.text.secondary,
+    },
+    loading: {
+      marginTop: spacing.xl,
     },
   });

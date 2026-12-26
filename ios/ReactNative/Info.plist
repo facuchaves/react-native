@@ -34,6 +34,10 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>La app usa la cámara para subir la imagen de una entidad.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>La app usa la galería para subir la imagen de una entidad.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
 	<key>UILaunchStoryboardName</key>

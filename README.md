@@ -1,97 +1,76 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# React Native
 
-# Getting Started
+Cliente mobile de la plantilla. Consume la API del gateway en local.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Requisitos
 
-## Step 1: Start Metro
+- Node.js 22
+- Yarn 4 (`corepack enable`)
+- Android Studio / emulador, o Xcode
+- Gateway local arriba
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Configuración
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+No pises `.env`. Ese archivo puede tener valores reales y no se versiona.
 
-```sh
-# Using npm
-npm start
+1. Copiá el ejemplo:
 
-# OR using Yarn
+```bash
+cp .env.example .env.local
+```
+
+2. Usá la URL que corresponda:
+
+- Emulador Android: `http://10.0.2.2:8080`
+- Simulador iOS o proceso en esta máquina: `http://localhost:8080`
+
+La app elige esa URL según la plataforma. En un teléfono físico hay que apuntar a la IP de la máquina en la red local.
+
+No versiones `.env`, `.env.local` ni secretos.
+
+## Arranque
+
+Primero levantá el gateway. Después:
+
+```bash
+yarn install
 yarn start
 ```
 
-## Step 2: Build and run your app
+En otra terminal:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
+```bash
 yarn android
 ```
 
-### iOS
+o:
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
+```bash
 yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Si el emulador Android se queda en negro o `adb` en `offline`, el boot con KVM puede trabarse cuando el TSC del host es inestable. En esta máquina eso pasa por la BIOS. Levantá el AVD así y después `yarn android`:
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```bash
+emulator -avd Pixel_API_35 -no-snapshot -gpu swiftshader_indirect -qemu -cpu qemu64,-kvmclock
+```
 
-## Step 3: Modify your app
+`-kvmclock` hace que el guest use otro reloj y el boot llegue al launcher. Arrancalo desde la terminal con ese comando; el Device Manager de Android Studio usa el mismo emulador sin ese flag.
 
-Now that you have successfully run the app, let's make changes!
+- API: `http://localhost:8080/api/resource`
+- Swagger: `http://localhost:8080/api/swagger`
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Chequeo mínimo
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+Con el gateway arriba, abrí el listado. Tiene que mostrar las entidades de la API, con `id` numérico.
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+Si el gateway está apagado, la UI muestra el error de carga.
 
-## Congratulations! :tada:
+## Tests
 
-You've successfully run and modified your React Native App. :partying_face:
+```bash
+yarn test
+yarn test --coverage
+```
 
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+El coverage tiene que quedar por encima de 85%.
