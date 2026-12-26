@@ -73,7 +73,11 @@ const EditEntityScreen = () => {
     setErrorMessages([]);
     try {
       await replaceEntity(entity.id, formToWritePayload(form));
-      navigation.navigate('EntityDetail', { entityId: entity.id });
+      if (navigation.canGoBack()) {
+        navigation.goBack();
+        return;
+      }
+      navigation.replace('EntityDetail', { entityId: entity.id });
     } catch (error) {
       setErrorMessages(getApiErrorMessages(error));
     } finally {

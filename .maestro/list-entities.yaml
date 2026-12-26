@@ -1,0 +1,8 @@
+appId: com.reactnative
+---
+- runFlow: common/launch.yaml
+- assertVisible: Entidades
+- assertVisible:
+    id: add_entity_button_id
+- assertVisible:
+    id: entities_page_id

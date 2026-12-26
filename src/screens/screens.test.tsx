@@ -98,13 +98,17 @@ describe('screens', () => {
     (entityService.replaceEntity as jest.Mock).mockResolvedValue(entityFixture());
 
     const { getByTestId } = await renderWithProviders(
-      <Stack.Navigator>
+      <Stack.Navigator initialRouteName="EditEntity">
+        <Stack.Screen
+          name="EntityDetail"
+          component={EntityDetailScreen}
+          initialParams={{ entityId: 1 }}
+        />
         <Stack.Screen
           name="EditEntity"
           component={EditEntityScreen}
           initialParams={{ entityId: 1 }}
         />
-        <Stack.Screen name="EntityDetail" component={EntityDetailScreen} />
       </Stack.Navigator>,
     );
 
@@ -126,13 +130,17 @@ describe('screens', () => {
     );
 
     const { getByTestId } = await renderWithProviders(
-      <Stack.Navigator>
+      <Stack.Navigator initialRouteName="PatchEntity">
+        <Stack.Screen
+          name="EntityDetail"
+          component={EntityDetailScreen}
+          initialParams={{ entityId: 1 }}
+        />
         <Stack.Screen
           name="PatchEntity"
           component={PatchEntityScreen}
           initialParams={{ entityId: 1 }}
         />
-        <Stack.Screen name="EntityDetail" component={EntityDetailScreen} />
       </Stack.Navigator>,
     );
 

@@ -1,0 +1,6 @@
+flows:
+  - list-entities.yaml
+  - search-entities.yaml
+  - create-validation.yaml
+  - crud-entity.yaml
+  - detail-image.yaml

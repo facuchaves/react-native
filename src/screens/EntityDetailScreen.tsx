@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import {
   ActivityIndicator,
   ScrollView,
@@ -6,7 +6,12 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import {
+  RouteProp,
+  useFocusEffect,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { useEntity } from '../hooks/useEntity';
@@ -23,8 +28,14 @@ const EntityDetailScreen = () => {
   const route = useRoute<RouteProp<HomeStackParamList, 'EntityDetail'>>();
   const navigation =
     useNavigation<NativeStackNavigationProp<HomeStackParamList>>();
-  const { entity, loading, errorMessages, setEntity } = useEntity(
+  const { entity, loading, errorMessages, setEntity, reload } = useEntity(
     route.params.entityId,
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      reload();
+    }, [reload]),
   );
 
   if (loading) {
@@ -45,7 +56,7 @@ const EntityDetailScreen = () => {
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <Text style={styles.title}>
+      <Text testID="entity_detail_name_id" style={styles.title}>
         #{entity.id} {entity.name}
       </Text>
       <Text style={styles.label}>

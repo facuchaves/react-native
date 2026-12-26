@@ -74,3 +74,21 @@ yarn test --coverage
 ```
 
 El coverage tiene que quedar por encima de 85%.
+
+## E2E en el celular
+
+Los flujos de dispositivo usan [Maestro](https://docs.maestro.dev/). En la encuesta State of React Native es la herramienta e2e más usada, por delante de Detox.
+
+Instalá el CLI:
+
+```bash
+curl -fsSL "https://get.maestro.mobile.dev" | bash
+```
+
+Con el gateway, Metro y el emulador arriba:
+
+```bash
+yarn e2e
+```
+
+Los YAML están en `.maestro/`. Cubren listado, búsqueda, validación de alta, CRUD e imagen de detalle.

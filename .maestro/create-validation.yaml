@@ -1,0 +1,17 @@
+appId: com.reactnative
+---
+- runFlow: common/launch.yaml
+- tapOn:
+    id: add_entity_button_id
+- extendedWaitUntil:
+    visible:
+      id: save_create_entity_button_id
+    timeout: 10000
+- tapOn:
+    id: save_create_entity_button_id
+- assertVisible: Hay errores para resolver
+- assertVisible: Este campo es obligatorio
+- tapOn:
+    id: cancel_create_entity_button_id
+- assertVisible:
+    id: search_entity_name_id
