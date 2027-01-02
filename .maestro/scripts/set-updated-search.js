@@ -1,0 +1,1 @@
+output.searchText = output.updatedName;

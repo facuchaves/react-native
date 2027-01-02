@@ -1,25 +1,28 @@
 appId: com.reactnative
 ---
 - runFlow: common/launch.yaml
-- tapOn:
-    id: search_entity_name_id
-- inputText: Desde gateway
-- tapOn: Entidades
-- tapOn:
-    id: search_entity_submit_id
+- runScript: scripts/open-image-entity.js
+- evalScript: ${output.searchText = output.entityName}
+- runFlow: common/search.yaml
 - extendedWaitUntil:
-    visible: Desde gateway
-    timeout: 15000
-- tapOn:
-    text: Desde gateway
-    index: 1
+    visible:
+      id: entity_row_${output.entityId}
+    timeout: 1000
+- runFlow: common/open-first-row.yaml
 - extendedWaitUntil:
     visible:
       id: entity_image_panel_id
-    timeout: 10000
-- assertVisible:
-    id: entity_image_preview_id
-- assertVisible:
-    id: entity_image_library_id
-- assertVisible:
-    id: entity_image_delete_id
+    timeout: 1000
+- extendedWaitUntil:
+    visible:
+      id: entity_image_preview_id
+    timeout: 1000
+- extendedWaitUntil:
+    visible:
+      id: entity_image_library_id
+    timeout: 1000
+- extendedWaitUntil:
+    visible:
+      id: entity_image_delete_id
+    timeout: 1000
+- runFlow: common/back-to-list.yaml

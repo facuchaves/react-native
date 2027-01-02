@@ -1,6 +1,7 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
+  Alert,
   ScrollView,
   Text,
   TouchableOpacity,
@@ -19,6 +20,7 @@ import { useTheme } from '../theme';
 import { HomeStackParamList } from '../navigation/types';
 import ErrorMessages from '../components/ErrorMessages';
 import EntityImagePanel from '../entities/image/EntityImagePanel';
+import { confirmDeleteEntity } from '../entities/delete/confirmDeleteEntity';
 import { makeFormStyles } from '../entities/form/formStyles';
 
 const EntityDetailScreen = () => {
@@ -31,6 +33,7 @@ const EntityDetailScreen = () => {
   const { entity, loading, errorMessages, setEntity, reload } = useEntity(
     route.params.entityId,
   );
+  const [deleteErrors, setDeleteErrors] = useState<string[]>([]);
 
   useFocusEffect(
     useCallback(() => {
@@ -80,6 +83,7 @@ const EntityDetailScreen = () => {
       <Text style={styles.label}>
         {t('entity.contact.phone')}: {entity.contact.phone || '-'}
       </Text>
+      <ErrorMessages messages={deleteErrors} />
       <EntityImagePanel entity={entity} onChange={setEntity} />
       <View style={styles.actions}>
         <TouchableOpacity
@@ -101,6 +105,26 @@ const EntityDetailScreen = () => {
           </Text>
         </TouchableOpacity>
       </View>
+      <TouchableOpacity
+        testID="detail_delete_id"
+        style={[styles.button, styles.buttonDanger, styles.deleteButton]}
+        onPress={() =>
+          confirmDeleteEntity({
+            t,
+            entityId: entity.id,
+            onDeleted: () => {
+              if (navigation.canGoBack()) {
+                navigation.goBack();
+              }
+            },
+            onError: message => {
+              setDeleteErrors([message]);
+              Alert.alert(t('entity.list.loadError'), message);
+            },
+          })
+        }>
+        <Text style={styles.buttonText}>{t('entity.delete.action')}</Text>
+      </TouchableOpacity>
     </ScrollView>
   );
 };

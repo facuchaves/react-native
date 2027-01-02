@@ -13,12 +13,11 @@ import EntityFormFields from '../entities/form/EntityFormFields';
 import {
   entityToForm,
   formToWritePayload,
-  validateEntityForm,
 } from '../entities/form/entityForm';
+import { useEntityFormValidation } from '../entities/form/useEntityFormValidation';
 import { makeFormStyles } from '../entities/form/formStyles';
 import { useEntity } from '../hooks/useEntity';
 import { replaceEntity } from '../services/entityService';
-import { getApiErrorMessages } from '../services/apiError';
 import { EntityFormValues } from '../types/entity';
 import { useTheme } from '../theme';
 import { HomeStackParamList } from '../navigation/types';
@@ -35,9 +34,9 @@ const EditEntityScreen = () => {
     route.params.entityId,
   );
   const [form, setForm] = useState<EntityFormValues | null>(null);
-  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const [errorMessages, setErrorMessages] = useState<string[]>([]);
+  const validation = useEntityFormValidation(form, t);
   const [saving, setSaving] = useState(false);
+  const canSave = validation.isValid && !saving;
 
   useEffect(() => {
     if (entity) {
@@ -62,15 +61,14 @@ const EditEntityScreen = () => {
   }
 
   const handleSubmit = async () => {
-    const errors = validateEntityForm(form);
-    setFieldErrors(errors);
-    if (Object.keys(errors).length > 0) {
-      setErrorMessages([t('entity.form.validations.errors')]);
+    validation.touchAllFields();
+    validation.clearFormErrors();
+    if (!validation.isValid) {
+      validation.setFormErrors([t('entity.form.validations.errors')]);
       return;
     }
 
     setSaving(true);
-    setErrorMessages([]);
     try {
       await replaceEntity(entity.id, formToWritePayload(form));
       if (navigation.canGoBack()) {
@@ -79,30 +77,38 @@ const EditEntityScreen = () => {
       }
       navigation.replace('EntityDetail', { entityId: entity.id });
     } catch (error) {
-      setErrorMessages(getApiErrorMessages(error));
+      validation.applyApiError(error);
     } finally {
       setSaving(false);
     }
   };
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <Text style={styles.title}>{t('entity.edit.title')}</Text>
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled">
+      <Text testID="form_title_id" style={styles.title}>
+        {t('entity.edit.title')}
+      </Text>
       <EntityFormFields
         form={form}
-        fieldErrors={fieldErrors}
-        onChange={setForm}
+        fieldErrors={validation.fieldErrors}
+        onChange={next => setForm(next)}
+        onBlurField={validation.touchField}
+        onFieldEdit={validation.clearApiFieldError}
       />
-      <ErrorMessages messages={errorMessages} />
+      <ErrorMessages messages={validation.formErrors} />
       <View style={styles.actions}>
         <TouchableOpacity
           testID="save_edit_entity_button_id"
-          style={styles.button}
-          disabled={saving}
+          style={[styles.button, !canSave ? styles.buttonDisabled : null]}
+          disabled={!canSave}
           onPress={handleSubmit}>
           <Text style={styles.buttonText}>{t('entity.add.save')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
+          testID="cancel_edit_entity_button_id"
           style={[styles.button, styles.buttonSecondary]}
           onPress={() => navigation.goBack()}>
           <Text style={[styles.buttonText, styles.buttonTextSecondary]}>

@@ -1,0 +1,8 @@
+appId: com.reactnative
+---
+- evalScript: ${output.uiAction = 'saveEdit'}
+- runScript: ../scripts/ui.js
+- extendedWaitUntil:
+    visible:
+      id: entity_detail_name_id
+    timeout: 1000

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Keyboard } from 'react-native';
 import { fireEvent, waitFor } from '@testing-library/react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import EntitiesList from './index';
@@ -33,14 +34,17 @@ describe('EntitiesList', () => {
 
     await waitFor(() => expect(getByText('Rebeca')).toBeTruthy());
 
+    const dismissKeyboard = jest.spyOn(Keyboard, 'dismiss');
     await fireEvent.changeText(getByTestId('search_entity_name_id'), 'Rebeca');
     await fireEvent.press(getByTestId('search_entity_submit_id'));
 
+    expect(dismissKeyboard).toHaveBeenCalled();
     await waitFor(() =>
       expect(entityService.getEntities).toHaveBeenCalledWith(
         expect.objectContaining({ q: 'Rebeca', page: 1 }),
       ),
     );
+    dismissKeyboard.mockRestore();
   });
 
   it('shows the empty state', async () => {

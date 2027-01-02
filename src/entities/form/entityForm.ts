@@ -7,7 +7,7 @@ import {
 
 export const emptyEntityForm = (): EntityFormValues => ({
   name: '',
-  score: 0,
+  score: '0',
   description: '',
   active: true,
   status: 'DRAFT',
@@ -20,7 +20,7 @@ export const emptyEntityForm = (): EntityFormValues => ({
 
 export const entityToForm = (entity: Entity): EntityFormValues => ({
   name: entity.name,
-  score: entity.score,
+  score: String(entity.score),
   description: entity.description ?? '',
   active: entity.active,
   status: entity.status,
@@ -92,20 +92,4 @@ export const formToPatchPayload = (
 export const isEmptyPatch = (patch: PatchEntityRequest) =>
   Object.keys(patch).length === 0;
 
-export const validateEntityForm = (
-  form: EntityFormValues,
-): Record<string, string> => {
-  const errors: Record<string, string> = {};
-
-  if (!form.name.trim()) {
-    errors.name = 'entity.form.validations.required';
-  }
-  if (!form.contact.email.trim()) {
-    errors.email = 'entity.form.validations.required';
-  }
-  if (Number.isNaN(Number(form.score))) {
-    errors.score = 'entity.form.validations.required';
-  }
-
-  return errors;
-};
+export { validateEntityForm } from './entityFormValidation';

@@ -1,0 +1,4 @@
+appId: com.reactnative
+---
+- evalScript: ${output.uiAction = 'tapEmail'}
+- runScript: ../scripts/ui.js

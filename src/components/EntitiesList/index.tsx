@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   Alert,
   Image,
+  Keyboard,
   Text,
   TextInput,
   TouchableHighlight,
@@ -15,8 +16,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { toDeviceAssetUrl } from '../../config/api';
 import { useEntities } from '../../hooks/useEntities';
-import { deleteEntity } from '../../services/entityService';
-import { getApiErrorMessages } from '../../services/apiError';
+import { confirmDeleteEntity } from '../../entities/delete/confirmDeleteEntity';
 import {
   ENTITY_STATUSES,
   Entity,
@@ -57,21 +57,17 @@ const EntitiesList = () => {
   );
 
   const confirmDelete = (entity: Entity) => {
-    Alert.alert(t('entity.delete.title'), t('entity.delete.text'), [
-      { text: t('entity.delete.close'), style: 'cancel' },
-      {
-        text: t('entity.delete.agree'),
-        style: 'destructive',
-        onPress: async () => {
-          try {
-            await deleteEntity(entity.id);
-            reload();
-          } catch (error) {
-            Alert.alert(t('entity.list.loadError'), getApiErrorMessages(error)[0]);
-          }
-        },
-      },
-    ]);
+    confirmDeleteEntity({
+      t,
+      entityId: entity.id,
+      onDeleted: reload,
+      onError: message => Alert.alert(t('entity.list.loadError'), message),
+    });
+  };
+
+  const submitSearch = () => {
+    Keyboard.dismiss();
+    updateQuery({ page: 1, q: search || undefined });
   };
 
   const renderItem = ({ item }: { item: Entity }) => {
@@ -140,12 +136,12 @@ const EntitiesList = () => {
             placeholderTextColor={colors.text.secondary}
             value={search}
             onChangeText={setSearch}
-            onSubmitEditing={() => updateQuery({ page: 1, q: search || undefined })}
+            onSubmitEditing={submitSearch}
           />
           <TouchableOpacity
             testID="search_entity_submit_id"
             style={styles.addButton}
-            onPress={() => updateQuery({ page: 1, q: search || undefined })}>
+            onPress={submitSearch}>
             <Text style={styles.addButtonText}>{t('entity.list.search')}</Text>
           </TouchableOpacity>
           <TouchableOpacity

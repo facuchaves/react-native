@@ -1,0 +1,4 @@
+appId: com.reactnative
+---
+- evalScript: ${output.uiAction = 'search'}
+- runScript: ../scripts/ui.js

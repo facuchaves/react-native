@@ -1,8 +1,10 @@
 appId: com.reactnative
 ---
 - launchApp:
-    stopApp: true
+    stopApp: false
+- evalScript: ${output.uiAction = 'openList'}
+- runScript: ../scripts/ui.js
 - extendedWaitUntil:
     visible:
       id: search_entity_name_id
-    timeout: 45000
+    timeout: 1000

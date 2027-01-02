@@ -1,0 +1,8 @@
+appId: com.reactnative
+---
+- evalScript: ${output.uiAction = 'back'}
+- runScript: ../scripts/ui.js
+- extendedWaitUntil:
+    visible:
+      id: search_entity_name_id
+    timeout: 1000

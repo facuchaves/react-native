@@ -4,17 +4,36 @@ import { useTranslation } from 'react-i18next';
 import { ENTITY_STATUSES, EntityFormValues } from '../../types/entity';
 import { useTheme } from '../../theme';
 import { makeFormStyles } from './formStyles';
+import { EntityFormField } from './entityFormValidation';
 
 type Props = {
   form: EntityFormValues;
   fieldErrors: Record<string, string>;
   onChange: (form: EntityFormValues) => void;
+  onBlurField: (field: EntityFormField) => void;
+  onFieldEdit: (field: EntityFormField) => void;
 };
 
-const EntityFormFields = ({ form, fieldErrors, onChange }: Props) => {
+const EntityFormFields = ({
+  form,
+  fieldErrors,
+  onChange,
+  onBlurField,
+  onFieldEdit,
+}: Props) => {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const styles = useMemo(() => makeFormStyles(colors), [colors]);
+
+  const changeField = (field: EntityFormField, next: EntityFormValues) => {
+    onFieldEdit(field);
+    onChange(next);
+  };
+
+  const renderError = (field: EntityFormField) =>
+    fieldErrors[field] ? (
+      <Text style={styles.fieldError}>{fieldErrors[field]}</Text>
+    ) : null;
 
   return (
     <View>
@@ -23,37 +42,46 @@ const EntityFormFields = ({ form, fieldErrors, onChange }: Props) => {
         testID="name_test_id"
         style={styles.input}
         value={form.name}
-        onChangeText={name => onChange({ ...form, name })}
+        onChangeText={name => changeField('name', { ...form, name })}
+        onBlur={() => onBlurField('name')}
       />
-      {fieldErrors.name ? (
-        <Text style={styles.fieldError}>{t(fieldErrors.name)}</Text>
-      ) : null}
+      {renderError('name')}
 
       <Text style={styles.label}>{t('entity.score')}</Text>
       <TextInput
         testID="score_test_id"
         style={styles.input}
         keyboardType="numeric"
-        value={String(form.score)}
-        onChangeText={score => onChange({ ...form, score: Number(score) })}
+        value={form.score}
+        onChangeText={score => changeField('score', { ...form, score })}
+        onBlur={() => onBlurField('score')}
       />
+      {renderError('score')}
 
       <Text style={styles.label}>{t('entity.description')}</Text>
       <TextInput
         testID="description_test_id"
         style={styles.input}
         value={form.description}
-        onChangeText={description => onChange({ ...form, description })}
+        onChangeText={description =>
+          changeField('description', { ...form, description })
+        }
+        onBlur={() => onBlurField('description')}
       />
+      {renderError('description')}
 
       <View style={styles.row}>
         <Text style={styles.label}>{t('entity.active')}</Text>
         <Switch
           testID="active_test_id"
           value={form.active}
-          onValueChange={active => onChange({ ...form, active })}
+          onValueChange={active => {
+            changeField('active', { ...form, active });
+            onBlurField('active');
+          }}
         />
       </View>
+      {renderError('active')}
 
       <Text style={styles.label}>{t('entity.status')}</Text>
       <View style={styles.chips}>
@@ -64,7 +92,10 @@ const EntityFormFields = ({ form, fieldErrors, onChange }: Props) => {
               key={status}
               testID={`status_test_id_${status}`}
               style={[styles.chip, selected ? styles.chipActive : null]}
-              onPress={() => onChange({ ...form, status })}>
+              onPress={() => {
+                changeField('status', { ...form, status });
+                onBlurField('status');
+              }}>
               <Text
                 style={[
                   styles.chipText,
@@ -76,6 +107,7 @@ const EntityFormFields = ({ form, fieldErrors, onChange }: Props) => {
           );
         })}
       </View>
+      {renderError('status')}
 
       <Text style={styles.label}>{t('entity.dueDate')}</Text>
       <TextInput
@@ -84,8 +116,10 @@ const EntityFormFields = ({ form, fieldErrors, onChange }: Props) => {
         placeholder="YYYY-MM-DD"
         placeholderTextColor={colors.text.secondary}
         value={form.dueDate}
-        onChangeText={dueDate => onChange({ ...form, dueDate })}
+        onChangeText={dueDate => changeField('dueDate', { ...form, dueDate })}
+        onBlur={() => onBlurField('dueDate')}
       />
+      {renderError('dueDate')}
 
       <Text style={styles.label}>{t('entity.contact.email')}</Text>
       <TextInput
@@ -95,12 +129,14 @@ const EntityFormFields = ({ form, fieldErrors, onChange }: Props) => {
         keyboardType="email-address"
         value={form.contact.email}
         onChangeText={email =>
-          onChange({ ...form, contact: { ...form.contact, email } })
+          changeField('email', {
+            ...form,
+            contact: { ...form.contact, email },
+          })
         }
+        onBlur={() => onBlurField('email')}
       />
-      {fieldErrors.email ? (
-        <Text style={styles.fieldError}>{t(fieldErrors.email)}</Text>
-      ) : null}
+      {renderError('email')}
 
       <Text style={styles.label}>{t('entity.contact.phone')}</Text>
       <TextInput
@@ -109,9 +145,14 @@ const EntityFormFields = ({ form, fieldErrors, onChange }: Props) => {
         keyboardType="phone-pad"
         value={form.contact.phone}
         onChangeText={phone =>
-          onChange({ ...form, contact: { ...form.contact, phone } })
+          changeField('phone', {
+            ...form,
+            contact: { ...form.contact, phone },
+          })
         }
+        onBlur={() => onBlurField('phone')}
       />
+      {renderError('phone')}
     </View>
   );
 };
