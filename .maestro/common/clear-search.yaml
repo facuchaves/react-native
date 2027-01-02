@@ -1,0 +1,8 @@
+appId: com.reactnative
+---
+- evalScript: ${output.searchText = ''}
+- runFlow: search.yaml
+- extendedWaitUntil:
+    visible:
+      id: entities_page_id
+    timeout: 1000

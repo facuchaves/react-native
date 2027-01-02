@@ -1,0 +1,17 @@
+appId: com.reactnative
+---
+- runFlow: common/launch.yaml
+- evalScript: ${output.flowName = 'create'}
+- runScript: scripts/unique-entity.js
+- evalScript: ${output.uiAction = 'openCreate'}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'fillNameEmail'}
+- runScript: scripts/ui.js
+- assertVisible: ${output.entityName}
+- assertVisible: ${output.entityEmail}
+- evalScript: ${output.uiAction = 'dismissKeyboard'}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'cancelCreate'}
+- runScript: scripts/ui.js
+- assertVisible:
+    id: search_entity_name_id

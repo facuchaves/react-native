@@ -1,17 +1,65 @@
 appId: com.reactnative
 ---
 - runFlow: common/launch.yaml
-- tapOn:
-    id: add_entity_button_id
+- evalScript: ${output.flowName = 'create'}
+- runScript: scripts/unique-entity.js
+- evalScript: ${output.uiAction = 'openCreate'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible:
+      id: form_title_id
+    timeout: 1000
+- evalScript: ${output.uiAction = 'dismissKeyboard'}
+- runScript: scripts/ui.js
 - extendedWaitUntil:
     visible:
       id: save_create_entity_button_id
-    timeout: 10000
-- tapOn:
-    id: save_create_entity_button_id
-- assertVisible: Hay errores para resolver
-- assertVisible: Este campo es obligatorio
-- tapOn:
-    id: cancel_create_entity_button_id
-- assertVisible:
-    id: search_entity_name_id
+      enabled: false
+    timeout: 1000
+- evalScript: ${output.uiAction = 'tapName'}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'tapEmail'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible: Este campo es obligatorio
+    timeout: 1000
+- evalScript: ${output.uiAction = 'dismissKeyboard'}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'fillName'}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'fillEmail'; output.typedText = 'bad-email'; output.eraseCount = 0}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'tapScore'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible: El email no es válido
+    timeout: 1000
+- evalScript: ${output.uiAction = 'dismissKeyboard'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible:
+      id: save_create_entity_button_id
+      enabled: false
+    timeout: 1000
+- evalScript: ${output.uiAction = 'fillEmail'; output.typedText = output.entityEmail; output.eraseCount = 16}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'fillScore'; output.typedText = '101'; output.eraseCount = 4}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'tapName'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible: El puntaje debe estar entre 0 y 100
+    timeout: 1000
+- evalScript: ${output.uiAction = 'dismissKeyboard'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible:
+      id: save_create_entity_button_id
+      enabled: false
+    timeout: 1000
+- evalScript: ${output.uiAction = 'cancelCreateAfterError'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible:
+      id: search_entity_name_id
+    timeout: 1000

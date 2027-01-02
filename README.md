@@ -91,4 +91,4 @@ Con el gateway, Metro y el emulador arriba:
 yarn e2e
 ```
 
-Los YAML están en `.maestro/`. Cubren listado, búsqueda, validación de alta, CRUD e imagen de detalle.
+El script siembra `Rebeca` y una entidad con imagen, levanta un helper local para taps y texto rápidos, y corre Maestro sin reinstalar el driver. Los YAML están en `.maestro/`. Cubren listado, búsqueda, alta, edición y patch con campos vacíos o mal formados, CRUD e imagen de detalle. Las acciones de pantalla no agregan pausas; solo se espera hasta 1 segundo cuando hay que ir al servidor. Al terminar, el reporte HTML queda en `.maestro/report.html`.

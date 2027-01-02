@@ -16,7 +16,8 @@
       "title": "Eliminar entidad",
       "text": "¿Seguro que querés eliminar esta entidad?",
       "close": "Cancelar",
-      "agree": "Sí"
+      "agree": "Sí",
+      "action": "Eliminar"
     },
     "edit": {
       "title": "Editar entidad",
@@ -60,6 +61,12 @@
     "form": {
       "validations": {
         "required": "Este campo es obligatorio",
+        "email": "El email no es válido",
+        "scoreInteger": "El puntaje debe ser un número entero",
+        "scoreRange": "El puntaje debe estar entre 0 y 100",
+        "descriptionMax": "La descripción no puede superar los 500 caracteres",
+        "dueDate": "La fecha no es válida",
+        "status": "El estado no es válido",
         "errors": "Hay errores para resolver"
       }
     }

@@ -2,5 +2,21 @@ flows:
   - list-entities.yaml
   - search-entities.yaml
   - create-validation.yaml
+  - edit-validation.yaml
+  - patch-validation.yaml
   - crud-entity.yaml
   - detail-image.yaml
+disableRetries: true
+platform:
+  android:
+    disableAnimations: true
+executionOrder:
+  continueOnFailure: true
+  flowsOrder:
+    - list-entities
+    - search-entities
+    - create-validation
+    - edit-validation
+    - patch-validation
+    - crud-entity
+    - detail-image

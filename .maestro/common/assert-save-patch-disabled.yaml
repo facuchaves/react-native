@@ -1,0 +1,6 @@
+appId: com.reactnative
+---
+- runFlow: dismiss-keyboard.yaml
+- assertVisible:
+    id: save_patch_entity_button_id
+    enabled: false

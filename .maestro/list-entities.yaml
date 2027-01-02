@@ -1,8 +1,14 @@
 appId: com.reactnative
 ---
 - runFlow: common/launch.yaml
-- assertVisible: Entidades
-- assertVisible:
-    id: add_entity_button_id
-- assertVisible:
-    id: entities_page_id
+- extendedWaitUntil:
+    visible: Entidades
+    timeout: 1000
+- extendedWaitUntil:
+    visible:
+      id: add_entity_button_id
+    timeout: 1000
+- extendedWaitUntil:
+    visible:
+      id: entities_page_id
+    timeout: 1000

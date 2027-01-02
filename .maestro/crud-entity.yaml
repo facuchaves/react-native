@@ -1,92 +1,73 @@
 appId: com.reactnative
 ---
 - runFlow: common/launch.yaml
+- evalScript: ${output.flowName = 'crud'}
 - runScript: scripts/unique-entity.js
-- tapOn:
-    id: add_entity_button_id
+- evalScript: ${output.uiAction = 'openCreate'}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'fillNameEmail'}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'saveCreate'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible:
+      id: entity_detail_name_id
+    timeout: 1000
+- extendedWaitUntil:
+    visible:
+      id: entity_detail_name_id
+      text: '.*${output.entityName}.*'
+    timeout: 1000
+- evalScript: ${output.uiAction = 'openEdit'}
+- runScript: scripts/ui.js
 - extendedWaitUntil:
     visible:
       id: name_test_id
-    timeout: 10000
-- tapOn:
-    id: name_test_id
-- inputText: ${output.entityName}
-- tapOn:
-    id: email_test_id
-- inputText: ${output.entityEmail}
-- tapOn: Nueva entidad
-- tapOn:
-    id: save_create_entity_button_id
+    timeout: 1000
+- evalScript: ${output.uiAction = 'fillUpdatedName'}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'saveEdit'}
+- runScript: scripts/ui.js
 - extendedWaitUntil:
     visible:
       id: entity_detail_name_id
-    timeout: 15000
-- assertVisible:
-    id: entity_detail_name_id
-    text: '.*${output.entityName}.*'
-- assertVisible:
-    id: detail_edit_id
-- tapOn:
-    id: detail_edit_id
-- extendedWaitUntil:
-    visible:
-      id: save_edit_entity_button_id
-    timeout: 10000
-- tapOn:
-    id: name_test_id
-- eraseText
-- inputText: ${output.updatedName}
-- tapOn: Editar entidad
-- tapOn:
-    id: save_edit_entity_button_id
+    timeout: 1000
 - extendedWaitUntil:
     visible:
       id: entity_detail_name_id
-    timeout: 15000
-- assertVisible:
-    id: entity_detail_name_id
-    text: '.*${output.updatedName}.*'
-- tapOn:
-    id: detail_patch_id
+      text: '.*${output.updatedName}.*'
+    timeout: 1000
+- evalScript: ${output.uiAction = 'openPatch'}
+- runScript: scripts/ui.js
 - extendedWaitUntil:
     visible:
-      id: save_patch_entity_button_id
-    timeout: 10000
-- tapOn:
-    id: score_test_id
-- eraseText
-- inputText: 33
-- tapOn: Edición parcial
-- tapOn:
-    id: save_patch_entity_button_id
+      id: name_test_id
+    timeout: 1000
+- evalScript: ${output.uiAction = 'fillScore'; output.typedText = '33'; output.eraseCount = 4}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'savePatch'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible:
+      id: entity_detail_name_id
+    timeout: 1000
 - extendedWaitUntil:
     visible: 'Puntaje: 33'
-    timeout: 15000
-- back
+    timeout: 1000
+- evalScript: ${output.uiAction = 'deleteDetail'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible: ¿Seguro que querés eliminar esta entidad?
+    timeout: 1000
+- evalScript: ${output.uiAction = 'confirmDelete'}
+- runScript: scripts/ui.js
 - extendedWaitUntil:
     visible:
       id: search_entity_name_id
-    timeout: 10000
-- tapOn:
-    id: search_entity_name_id
-- eraseText
-- inputText: ${output.updatedName}
-- tapOn: Entidades
-- tapOn:
-    id: search_entity_submit_id
-- extendedWaitUntil:
-    visible: ${output.updatedName}
-    timeout: 15000
-- swipe:
-    from:
-      text: ${output.updatedName}
-      index: 1
-    direction: LEFT
-- tapOn:
-    id: 'delete_entity_.*'
-- assertVisible: ¿Seguro que querés eliminar esta entidad?
-- tapOn: Sí
+    timeout: 1000
+- evalScript: ${output.searchText = output.updatedName}
+- runFlow: common/search.yaml
 - extendedWaitUntil:
     visible:
       id: entities_empty_id
-    timeout: 15000
+    timeout: 1000

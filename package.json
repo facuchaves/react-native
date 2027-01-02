@@ -9,7 +9,7 @@
     "start": "react-native start",
     "test": "jest",
     "test:coverage": "jest --coverage",
-    "e2e": "maestro test .maestro"
+    "e2e": "node .maestro/scripts/prepare-e2e.js && maestro test --no-reinstall-driver --format HTML-DETAILED --output .maestro/report.html .maestro"
   },
   "dependencies": {
     "@react-navigation/bottom-tabs": "7.15.5",

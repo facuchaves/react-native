@@ -76,11 +76,17 @@ export const makeFormStyles = (colors: ThemeColors) =>
       paddingVertical: spacing.md,
       alignItems: 'center',
     },
+    buttonDisabled: {
+      opacity: 0.5,
+    },
     buttonSecondary: {
       backgroundColor: colors.subtle,
     },
     buttonDanger: {
       backgroundColor: colors.danger,
+    },
+    deleteButton: {
+      marginTop: spacing.md,
     },
     buttonText: {
       color: colors.text.white,

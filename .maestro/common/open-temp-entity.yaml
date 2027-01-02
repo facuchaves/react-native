@@ -1,0 +1,11 @@
+appId: com.reactnative
+---
+- runScript: ../scripts/unique-entity.js
+- runScript: ../scripts/create-entity-api.js
+- evalScript: ${output.searchText = output.entityName}
+- runFlow: search.yaml
+- extendedWaitUntil:
+    visible:
+      id: entity_row_${output.entityId}
+    timeout: 1000
+- runFlow: open-first-row.yaml

@@ -1,0 +1,68 @@
+appId: com.reactnative
+---
+- runFlow: common/launch.yaml
+- evalScript: ${output.flowName = 'patch'}
+- runFlow: common/open-temp-entity.yaml
+- evalScript: ${output.uiAction = 'openPatch'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible:
+      id: name_test_id
+    timeout: 1000
+- evalScript: ${output.uiAction = 'dismissKeyboard'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible:
+      id: save_patch_entity_button_id
+      enabled: false
+    timeout: 1000
+- evalScript: ${output.uiAction = 'clearName'}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'tapEmail'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible: Este campo es obligatorio
+    timeout: 1000
+- evalScript: ${output.uiAction = 'dismissKeyboard'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible:
+      id: save_patch_entity_button_id
+      enabled: false
+    timeout: 1000
+- evalScript: ${output.uiAction = 'fillName'}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'fillEmail'; output.typedText = 'bad-email'; output.eraseCount = 16}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'tapScore'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible: El email no es válido
+    timeout: 1000
+- evalScript: ${output.uiAction = 'dismissKeyboard'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible:
+      id: save_patch_entity_button_id
+      enabled: false
+    timeout: 1000
+- evalScript: ${output.uiAction = 'fillEmail'; output.typedText = output.entityEmail; output.eraseCount = 16}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'fillScore'; output.typedText = '10.5'; output.eraseCount = 4}
+- runScript: scripts/ui.js
+- evalScript: ${output.uiAction = 'tapName'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible: El puntaje debe ser un número entero
+    timeout: 1000
+- evalScript: ${output.uiAction = 'dismissKeyboard'}
+- runScript: scripts/ui.js
+- extendedWaitUntil:
+    visible:
+      id: save_patch_entity_button_id
+      enabled: false
+    timeout: 1000
+- evalScript: ${output.uiAction = 'cancelPatch'}
+- runScript: scripts/ui.js
+- runFlow: common/back-to-list.yaml
+- runScript: scripts/delete-entity-api.js

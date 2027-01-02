@@ -103,8 +103,16 @@ describe('coverage gaps', () => {
     const { getByTestId } = await renderWithProviders(
       <EntityFormFields
         form={emptyEntityForm()}
-        fieldErrors={{}}
+        fieldErrors={{
+          description: 'La descripción no puede superar los 500 caracteres',
+          dueDate: 'La fecha no es válida',
+          status: 'El estado no es válido',
+          active: 'Este campo es obligatorio',
+          phone: 'phone must be a string',
+        }}
         onChange={onChange}
+        onBlurField={jest.fn()}
+        onFieldEdit={jest.fn()}
       />,
     );
 
@@ -114,6 +122,14 @@ describe('coverage gaps', () => {
     await fireEvent.press(getByTestId('status_test_id_ARCHIVED'));
     await fireEvent.changeText(getByTestId('due_date_test_id'), '2026-01-01');
     await fireEvent.changeText(getByTestId('phone_test_id'), '123');
+    await fireEvent.changeText(getByTestId('name_test_id'), 'Ana');
+    await fireEvent.changeText(getByTestId('email_test_id'), 'ana@example.com');
+    await fireEvent(getByTestId('name_test_id'), 'blur');
+    await fireEvent(getByTestId('score_test_id'), 'blur');
+    await fireEvent(getByTestId('description_test_id'), 'blur');
+    await fireEvent(getByTestId('due_date_test_id'), 'blur');
+    await fireEvent(getByTestId('email_test_id'), 'blur');
+    await fireEvent(getByTestId('phone_test_id'), 'blur');
     expect(onChange).toHaveBeenCalled();
 
     const original = entityFixture();
@@ -166,6 +182,82 @@ describe('coverage gaps', () => {
     await waitFor(() => expect(onChange).toHaveBeenCalled());
   });
 
+  it('shows edit and patch load errors and cancels the forms', async () => {
+    (entityService.getEntity as jest.Mock).mockRejectedValue(new Error('missing'));
+    const editLoad = await renderWithProviders(
+      <Stack.Navigator>
+        <Stack.Screen
+          name="EditEntity"
+          component={EditEntityScreen}
+          initialParams={{ entityId: 1 }}
+        />
+      </Stack.Navigator>,
+    );
+    await waitFor(() => expect(editLoad.getByText('missing')).toBeTruthy());
+
+    const patchLoad = await renderWithProviders(
+      <Stack.Navigator>
+        <Stack.Screen
+          name="PatchEntity"
+          component={PatchEntityScreen}
+          initialParams={{ entityId: 1 }}
+        />
+      </Stack.Navigator>,
+    );
+    await waitFor(() => expect(patchLoad.getByText('missing')).toBeTruthy());
+
+    (entityService.getEntity as jest.Mock).mockResolvedValue(entityFixture());
+    const editCancel = await renderWithProviders(
+      <Stack.Navigator>
+        <Stack.Screen
+          name="EntityDetail"
+          component={EntityDetailScreen}
+          initialParams={{ entityId: 1 }}
+        />
+        <Stack.Screen
+          name="EditEntity"
+          component={EditEntityScreen}
+          initialParams={{ entityId: 1 }}
+        />
+      </Stack.Navigator>,
+    );
+    await waitFor(() =>
+      expect(editCancel.getByTestId('detail_edit_id')).toBeTruthy(),
+    );
+    await fireEvent.press(editCancel.getByTestId('detail_edit_id'));
+    await waitFor(() =>
+      expect(editCancel.getByTestId('cancel_edit_entity_button_id')).toBeTruthy(),
+    );
+    await fireEvent.press(editCancel.getByTestId('cancel_edit_entity_button_id'));
+
+    const patchCancel = await renderWithProviders(
+      <Stack.Navigator>
+        <Stack.Screen
+          name="EntityDetail"
+          component={EntityDetailScreen}
+          initialParams={{ entityId: 1 }}
+        />
+        <Stack.Screen
+          name="PatchEntity"
+          component={PatchEntityScreen}
+          initialParams={{ entityId: 1 }}
+        />
+      </Stack.Navigator>,
+    );
+    await waitFor(() =>
+      expect(patchCancel.getByTestId('detail_patch_id')).toBeTruthy(),
+    );
+    await fireEvent.press(patchCancel.getByTestId('detail_patch_id'));
+    await waitFor(() =>
+      expect(
+        patchCancel.getByTestId('cancel_patch_entity_button_id'),
+      ).toBeTruthy(),
+    );
+    await fireEvent.press(
+      patchCancel.getByTestId('cancel_patch_entity_button_id'),
+    );
+  });
+
   it('covers screen error paths', async () => {
     (entityService.getEntity as jest.Mock).mockRejectedValue(new Error('missing'));
     const detail = await renderWithProviders(
@@ -196,6 +288,27 @@ describe('coverage gaps', () => {
     await fireEvent.press(edit.getByTestId('save_edit_entity_button_id'));
     await waitFor(() => expect(edit.getByText('put failed')).toBeTruthy());
 
+    const { ApiError } = require('./services/apiError');
+    (entityService.replaceEntity as jest.Mock).mockRejectedValue(
+      new ApiError(422, ['name must be a string']),
+    );
+    const editFieldError = await renderWithProviders(
+      <Stack.Navigator>
+        <Stack.Screen
+          name="EditEntity"
+          component={EditEntityScreen}
+          initialParams={{ entityId: 1 }}
+        />
+      </Stack.Navigator>,
+    );
+    await waitFor(() =>
+      expect(editFieldError.getByTestId('name_test_id')).toBeTruthy(),
+    );
+    await fireEvent.press(editFieldError.getByTestId('save_edit_entity_button_id'));
+    await waitFor(() =>
+      expect(editFieldError.getByText('name must be a string')).toBeTruthy(),
+    );
+
     const patch = await renderWithProviders(
       <Stack.Navigator>
         <Stack.Screen
@@ -206,9 +319,22 @@ describe('coverage gaps', () => {
       </Stack.Navigator>,
     );
     await waitFor(() => expect(patch.getByTestId('score_test_id')).toBeTruthy());
+    expect(patch.getByTestId('save_patch_entity_button_id')).toBeDisabled();
+    await fireEvent.changeText(patch.getByTestId('email_test_id'), 'bad');
+    expect(patch.getByTestId('save_patch_entity_button_id')).toBeDisabled();
+    await fireEvent.changeText(
+      patch.getByTestId('email_test_id'),
+      'rebeca@example.com',
+    );
+    await fireEvent.changeText(patch.getByTestId('score_test_id'), '70');
+    (entityService.patchEntity as jest.Mock).mockRejectedValue(
+      new (require('./services/apiError').ApiError)(422, [
+        'contact.email email must be an email',
+      ]),
+    );
     await fireEvent.press(patch.getByTestId('save_patch_entity_button_id'));
     await waitFor(() =>
-      expect(patch.getByText('No hay campos modificados')).toBeTruthy(),
+      expect(patch.getByText('contact.email email must be an email')).toBeTruthy(),
     );
   });
 });
